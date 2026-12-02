@@ -239,7 +239,7 @@ def pickup_tabela(sigla, h, mes_abbr, baseline_txt, dias_restantes, dia):
 
     corpo = []
     for d in linhas:
-        fds = d["dow"].strip() in ("Sáb", "Dom")
+        fds = d["dow"].strip() in ("Sab", "Sáb", "Dom")
         tr = '<tr style="background-color:#f0f7ff;">' if fds else '<tr>'
         bb = 'border-bottom:1px solid #f3f4f6;'
         tr += (f'<td style="font-size:9px;{bb}">{dow_pick(d["data"], d["dow"])}</td>'
@@ -299,7 +299,7 @@ def main():
     ini_rest = dia + 1
 
     base = m.get("pickup_baseline")
-    baseline_txt = f'{data_br(base)}&rarr;{dia:02d}/{mes_abbr}' if base else "&mdash;"
+    baseline_txt = f'{data_br(base)}&rarr;{dia:02d}/{mes_abbr_num(m)}' if base else "&mdash;"
 
     L = []
     A = L.append
