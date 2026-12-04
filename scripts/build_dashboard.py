@@ -87,7 +87,6 @@ def delta_box(valor, texto_sub, unidade, casas=2, inverter=False):
     elif unidade == "pct":
         lab = f"{seta} {num(abs(valor), 1)}%"
     else:
-        lab = f"{seta} {money_dec(abs(valor))[3:] if False else money_dec(abs(valor))}"
         lab = f"{seta} {money_dec(abs(valor))}"
     return cor, lab
 
